@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Classroom Availability</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fc;
+            color: #202b46;
+        }
+
+        header {
+            background: #5146e5;
+            color: white;
+            padding: 25px 8%;
+        }
+
+        header h1 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #e3e0ff;
+        }
+
+        .container {
+            width: 85%;
+            margin: 45px auto;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h2 {
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #777f92;
+        }
+
+        .classroom-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .room-card {
+            background: white;
+            padding: 28px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .room-card h3 {
+            font-size: 21px;
+            margin-bottom: 15px;
+        }
+
+        .details {
+            color: #737b8f;
+            line-height: 2;
+            font-size: 14px;
+        }
+
+        .status {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .available {
+            background: #d9f8e8;
+            color: #16834c;
+        }
+
+        .occupied {
+            background: #ffe2e2;
+            color: #c03939;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 35px;
+            text-decoration: none;
+            background: #5146e5;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 8px;
+        }
+
+        @media(max-width: 650px) {
+            .classroom-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🏫 Classroom Availability</h1>
+        <p>Find and explore classrooms on your campus</p>
+    </header>
+
+    <main class="container">
+
+        <div class="heading">
+            <h2>Available Classrooms</h2>
+            <p>View classroom details and current status.</p>
+        </div>
+
+        <div class="classroom-grid">
+
+            <div class="room-card"
+                 th:each="room : ${classrooms}">
+
+                <h3 th:text="${room.name}">Room A101</h3>
+
+                <div class="details">
+                    <p>
+                        <strong>Building:</strong>
+                        <span th:text="${room.building}"></span>
+                    </p>
+
+                    <p>
+                        <strong>Capacity:</strong>
+                        <span th:text="${room.capacity}"></span>
+                    </p>
+                </div>
+
+                <span class="status"
+                      th:classappend="${room.status == 'Available'} ? ' available' : ' occupied'"
+                      th:text="${room.status}">
+                    Available
+                </span>
+
+            </div>
+
+        </div>
+
+        <a href="/" class="back">← Back to Home</a>
+
+    </main>
+
+</body>
+</html>

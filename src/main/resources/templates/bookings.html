@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Requests</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fc;
+            margin: 0;
+            color: #202b46;
+        }
+
+        header {
+            background: #5146e5;
+            color: white;
+            padding: 25px 8%;
+        }
+
+        .container {
+            width: 85%;
+            margin: 40px auto;
+        }
+
+        .booking-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 18px;
+            border-radius: 13px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .booking-card h3 {
+            color: #5146e5;
+            margin-top: 0;
+        }
+
+        .booking-card p {
+            line-height: 1.8;
+            color: #626b80;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            color: #777;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #5146e5;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>📋 Booking Requests</h1>
+    <p>View submitted classroom booking requests</p>
+</header>
+
+<div class="container">
+
+    <h2>All Bookings</h2>
+
+    <div th:if="${#lists.isEmpty(bookings)}" class="empty">
+        <h3>No bookings yet!</h3>
+        <p>Submit your first classroom booking request.</p>
+    </div>
+
+    <div th:each="booking : ${bookings}" class="booking-card">
+
+        <h3 th:text="${booking.classroom}">Room A101</h3>
+
+        <p>
+            <strong>Faculty:</strong>
+            <span th:text="${booking.facultyName}"></span>
+        </p>
+
+        <p>
+            <strong>Date:</strong>
+            <span th:text="${booking.bookingDate}"></span>
+        </p>
+
+        <p>
+            <strong>Time:</strong>
+            <span th:text="${booking.startTime}"></span>
+            -
+            <span th:text="${booking.endTime}"></span>
+        </p>
+
+        <p>
+            <strong>Purpose:</strong>
+            <span th:text="${booking.purpose}"></span>
+        </p>
+
+        <p>
+    <strong>Status:</strong>
+    <span th:text="${booking.status}">Pending</span>
+        </p>
+
+    </div>
+
+    <a href="/booking" class="back">+ Create New Booking</a>
+    <br>
+    <a href="/" class="back">← Back to Home</a>
+
+</div>
+
+</body>
+</html>

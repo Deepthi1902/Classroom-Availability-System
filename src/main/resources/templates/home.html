@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ClassRoom | Smart Campus</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 85px;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f7fc;
+            color: #202b46;
+        }
+
+        /* Navigation */
+        .navbar {
+            min-height: 75px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 8%;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: #5146e5;
+        }
+
+        .logo span {
+            color: #202b46;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 22px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #5c6478;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #5146e5;
+        }
+
+        .login-btn {
+            background: #5146e5;
+            color: white !important;
+            padding: 11px 20px;
+            border-radius: 9px;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin: 35px auto;
+            width: 84%;
+            min-height: 370px;
+            border-radius: 22px;
+            padding: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(120deg, #5146e5, #8175ff);
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.18);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 39px;
+            line-height: 1.3;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #e5e3ff;
+            margin-bottom: 28px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: white;
+            color: #5146e5;
+            text-decoration: none;
+            padding: 13px 25px;
+            border-radius: 9px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .hero-icon {
+            font-size: 145px;
+            opacity: 0.9;
+            padding-right: 35px;
+        }
+
+        /* Main Content */
+        .container {
+            width: 84%;
+            margin: 55px auto;
+        }
+
+        .section-heading {
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            font-size: 25px;
+            margin-bottom: 7px;
+        }
+
+        .section-heading p {
+            color: #8991a5;
+            font-size: 14px;
+        }
+
+        /* Feature Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 17px;
+            box-shadow: 0 5px 22px rgba(30,40,80,0.04);
+            transition: 0.3s;
+            border: 1px solid #edf0f7;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 30px rgba(30,40,80,0.09);
+        }
+
+        .card-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 20px;
+        }
+
+        .purple {
+            background: #eeecff;
+        }
+
+        .green {
+            background: #e3f9ef;
+        }
+
+        .orange {
+            background: #fff0df;
+        }
+
+        .card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #8991a5;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .card a {
+            color: #5146e5;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Information Banner */
+        .info-banner {
+            margin-top: 35px;
+            background: white;
+            border-radius: 17px;
+            padding: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #edf0f7;
+        }
+
+        .info-banner h3 {
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .info-banner p {
+            color: #8991a5;
+            font-size: 13px;
+        }
+
+        .info-icon {
+            font-size: 45px;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 70px;
+            padding: 25px;
+            text-align: center;
+            background: #202b46;
+            color: #c6cadd;
+            font-size: 12px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .hero {
+                padding: 40px;
+            }
+
+            .hero-icon {
+                font-size: 90px;
+                padding: 0;
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 15px 5%;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .hero {
+                width: 90%;
+                padding: 35px 25px;
+                margin: 20px auto;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero-icon {
+                display: none;
+            }
+
+            .container {
+                width: 90%;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .info-banner {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+
+        <div class="logo">Class<span>Room.</span></div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+            <a href="/classrooms">Classrooms</a>
+            <a href="/booking">Booking</a>
+            <a href="/admin" class="login-btn">Admin</a>
+        </div>
+
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-tag">
+                SMART CAMPUS MANAGEMENT SYSTEM
+            </div>
+
+            <h1 th:text="${message}">
+                Welcome to Classroom Availability System!
+            </h1>
+
+            <p>
+                Find available classrooms, manage bookings, and
+                simplify campus scheduling with one smart platform.
+                Make classroom management easier than ever.
+            </p>
+
+            <a href="#features" class="hero-btn">
+                Explore Features &nbsp; →
+            </a>
+
+        </div>
+
+        <div class="hero-icon">🏫</div>
+
+    </section>
+
+    <!-- Features Section -->
+    <section class="container" id="features">
+
+        <div class="section-heading">
+            <h2>Everything You Need</h2>
+            <p>Manage classroom activities easily from one place.</p>
+        </div>
+
+        <div class="cards">
+
+            <!-- Availability Card -->
+            <div class="card">
+
+                <div class="card-icon purple">🔍</div>
+
+                <h3>Check Availability</h3>
+
+                <p>
+                    Find available classrooms and view classroom
+                    schedules without unnecessary delays.
+                </p>
+
+                <a href="/classrooms">Explore Availability →</a>
+
+            </div>
+
+            <!-- Booking Card -->
+            <div class="card">
+
+                <div class="card-icon green">📅</div>
+
+                <h3>Book a Classroom</h3>
+
+                <p>
+                    Request classroom bookings for lectures,
+                    meetings, workshops, and other activities.
+                </p>
+
+                <a href="/booking">Make a Booking →</a>
+
+            </div>
+
+            <!-- Admin Card -->
+            <div class="card">
+
+                <div class="card-icon orange">⚙️</div>
+
+                <h3>Admin Management</h3>
+
+                <p>
+                    Manage classrooms, review booking requests,
+                    and organize campus schedules efficiently.
+                </p>
+
+                <a href="/admin">Admin Panel →</a>
+
+            </div>
+
+        </div>
+
+        <!-- Information Banner -->
+        <div class="info-banner" id="about">
+
+            <div>
+                <h3>Smarter Scheduling. Better Learning.</h3>
+
+                <p>
+                    A simple and efficient way to manage classroom
+                    resources across your campus.
+                </p>
+            </div>
+
+            <div class="info-icon">🎓</div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+
+        © 2026 Classroom Availability System.
+        Designed for Smart Campus Management.
+
+    </footer>
+
+</body>
+</html>
