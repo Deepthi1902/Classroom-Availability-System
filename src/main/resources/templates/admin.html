@@ -1,56 +1,102 @@
-
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org">
+
 <head>
-    <meta charset="UTF-8">
     <title>Admin Dashboard</title>
+
     <style>
-        body { font-family: Arial; background: #f4f6fc; margin: 0; color: #202b46; }
-        header { background: #5146e5; color: white; padding: 25px 8%; }
-        .container { width: 85%; margin: 35px auto; }
-        .card { background: white; padding: 22px; margin-bottom: 18px; border-radius: 12px; }
-        button { padding: 10px 18px; border: 0; border-radius: 6px; color: white; cursor: pointer; }
-        .approve { background: #16a34a; }
-        .reject { background: #dc2626; }
-        a { color: #5146e5; }
+        body {
+            font-family: Arial;
+            background: #f2f5fa;
+            text-align: center;
+            padding: 30px;
+        }
+
+        table {
+            width: 95%;
+            margin: auto;
+            background: white;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ccc;
+        }
+
+        th {
+            background: #1769aa;
+            color: white;
+        }
+
+        a {
+            margin: 5px;
+        }
     </style>
 </head>
+
 <body>
-<header>
-    <h1>Admin Dashboard</h1>
-    <p>Manage classroom booking requests</p>
-</header>
 
-<div class="container">
-    <h2>All Booking Requests</h2>
+<h2>Admin Dashboard</h2>
 
-    <div th:if="${#lists.isEmpty(bookings)}">
-        <p>No booking requests available.</p>
-    </div>
+<table>
 
-    <div class="card" th:each="booking, stat : ${bookings}">
-        <h3 th:text="${booking.classroom}"></h3>
-        <p>Faculty: <span th:text="${booking.facultyName}"></span></p>
-        <p>Date: <span th:text="${booking.bookingDate}"></span></p>
-        <p>Time:
-            <span th:text="${booking.startTime}"></span> -
-            <span th:text="${booking.endTime}"></span>
-        </p>
-        <p>Purpose: <span th:text="${booking.purpose}"></span></p>
-        <p>Status: <strong th:text="${booking.status}"></strong></p>
+    <thead>
+    <tr>
+        <th>Faculty</th>
+        <th>Classroom</th>
+        <th>Date</th>
+        <th>Start Time</th>
+        <th>End Time</th>
+        <th>Purpose</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+    </thead>
 
-        <div th:if="${booking.status == 'Pending'}">
-            <form th:action="@{/admin/approve/{index}(index=${stat.index})}" method="post" style="display:inline">
-                <button class="approve" type="submit">Approve</button>
-            </form>
+    <tbody>
 
-            <form th:action="@{/admin/reject/{index}(index=${stat.index})}" method="post" style="display:inline">
-                <button class="reject" type="submit">Reject</button>
-            </form>
-        </div>
-    </div>
+    <tr th:each="booking, stat : ${bookings}">
 
-    <a href="/">Back to Home</a>
-</div>
+        <td th:text="${booking.facultyName}"></td>
+
+        <td th:text="${booking.classroom}"></td>
+
+        <td th:text="${booking.bookingDate}"></td>
+
+        <td th:text="${booking.startTime}"></td>
+
+        <td th:text="${booking.endTime}"></td>
+
+        <td th:text="${booking.purpose}"></td>
+
+        <td th:text="${booking.status}"></td>
+
+        <td>
+            <a th:href="@{/admin/approve/{index}(index=${stat.index})}">
+                Approve
+            </a>
+
+            |
+
+            <a th:href="@{/admin/reject/{index}(index=${stat.index})}">
+                Reject
+            </a>
+        </td>
+
+    </tr>
+
+    <tr th:if="${#lists.isEmpty(bookings)}">
+        <td colspan="8">No bookings available.</td>
+    </tr>
+
+    </tbody>
+
+</table>
+
+<br>
+
+<a href="/">Home</a>
+
 </body>
 </html>

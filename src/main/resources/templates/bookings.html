@@ -1,61 +1,46 @@
-
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Booking Requests</title>
+    <title>Booking Status</title>
 
     <style>
         body {
-            font-family: Arial, sans-serif;
-            background: #f4f6fc;
-            margin: 0;
-            color: #202b46;
-        }
-
-        header {
-            background: #5146e5;
-            color: white;
-            padding: 25px 8%;
-        }
-
-        .container {
-            width: 85%;
-            margin: 40px auto;
-        }
-
-        .booking-card {
-            background: white;
-            padding: 25px;
-            margin-bottom: 18px;
-            border-radius: 13px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-        }
-
-        .booking-card h3 {
-            color: #5146e5;
-            margin-top: 0;
-        }
-
-        .booking-card p {
-            line-height: 1.8;
-            color: #626b80;
-        }
-
-        .empty {
-            background: white;
+            font-family: Arial;
+            background: #f2f5fa;
             padding: 30px;
-            border-radius: 12px;
-            color: #777;
+            text-align: center;
         }
 
-        .back {
-            display: inline-block;
-            margin-top: 20px;
-            color: #5146e5;
-            text-decoration: none;
+        table {
+            width: 95%;
+            margin: auto;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ccc;
+        }
+
+        th {
+            background: #1769aa;
+            color: white;
+        }
+
+        .pending {
+            color: orange;
+            font-weight: bold;
+        }
+
+        .approved {
+            color: green;
+            font-weight: bold;
+        }
+
+        .rejected {
+            color: red;
             font-weight: bold;
         }
     </style>
@@ -63,58 +48,60 @@
 
 <body>
 
-<header>
-    <h1>📋 Booking Requests</h1>
-    <p>View submitted classroom booking requests</p>
-</header>
+<h2>Classroom Booking Status</h2>
 
-<div class="container">
+<table>
 
-    <h2>All Bookings</h2>
+    <thead>
+    <tr>
+        <th>Faculty Name</th>
+        <th>Classroom</th>
+        <th>Date</th>
+        <th>Start Time</th>
+        <th>End Time</th>
+        <th>Purpose</th>
+        <th>Status</th>
+    </tr>
+    </thead>
 
-    <div th:if="${#lists.isEmpty(bookings)}" class="empty">
-        <h3>No bookings yet!</h3>
-        <p>Submit your first classroom booking request.</p>
-    </div>
+    <tbody>
 
-    <div th:each="booking : ${bookings}" class="booking-card">
+    <tr th:each="booking : ${bookings}">
 
-        <h3 th:text="${booking.classroom}">Room A101</h3>
+        <td th:text="${booking.facultyName}"></td>
 
-        <p>
-            <strong>Faculty:</strong>
-            <span th:text="${booking.facultyName}"></span>
-        </p>
+        <td th:text="${booking.classroom}"></td>
 
-        <p>
-            <strong>Date:</strong>
-            <span th:text="${booking.bookingDate}"></span>
-        </p>
+        <td th:text="${booking.bookingDate}"></td>
 
-        <p>
-            <strong>Time:</strong>
-            <span th:text="${booking.startTime}"></span>
-            -
-            <span th:text="${booking.endTime}"></span>
-        </p>
+        <td th:text="${booking.startTime}"></td>
 
-        <p>
-            <strong>Purpose:</strong>
-            <span th:text="${booking.purpose}"></span>
-        </p>
+        <td th:text="${booking.endTime}"></td>
 
-        <p>
-    <strong>Status:</strong>
-    <span th:text="${booking.status}">Pending</span>
-        </p>
+        <td th:text="${booking.purpose}"></td>
 
-    </div>
+        <td th:text="${booking.status}"
+            th:classappend="${booking.status == 'Approved'} ? 'approved' :
+                            (${booking.status == 'Rejected'} ? 'rejected' : 'pending')">
+        </td>
 
-    <a href="/booking" class="back">+ Create New Booking</a>
-    <br>
-    <a href="/" class="back">← Back to Home</a>
+    </tr>
 
-</div>
+    <tr th:if="${#lists.isEmpty(bookings)}">
+        <td colspan="7">No bookings available.</td>
+    </tr>
+
+    </tbody>
+
+</table>
+
+<br>
+
+<a href="/booking">Book Another Classroom</a>
+
+<br><br>
+
+<a href="/">Home</a>
 
 </body>
 </html>
